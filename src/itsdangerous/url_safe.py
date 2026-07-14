@@ -75,6 +75,16 @@ class URLSafeSerializer(URLSafeSerializerMixin, Serializer[str]):
     alphabet as well as ``'_'``, ``'-'`` and ``'.'``.
     """
 
+    def loads(
+        self, s: str | bytes, salt: str | bytes | None = None, **kwargs: t.Any
+    ) -> t.Any:
+        if kwargs:
+            unexpected = ", ".join(kwargs.keys())
+            raise TypeError(
+                f"loads() got unexpected keyword argument(s): {unexpected}"
+            )
+        return super().loads(s, salt)
+
 
 class URLSafeTimedSerializer(URLSafeSerializerMixin, TimedSerializer[str]):
     """Works like :class:`.TimedSerializer` but dumps and loads into a
